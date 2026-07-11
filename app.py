@@ -11,6 +11,108 @@ RISK_FREE_RATE = 0.065
 TRADING_DAYS = 252
 BENCHMARK_TICKER = '^NSEI'
 REFRESH_INTERVAL_SECONDS = 120
+# A curated list of NSE-listed companies spanning large, mid, and small
+# caps across sectors - not just the obvious Nifty 50 names. This powers
+# the autocomplete search so people can find a stock by company name
+# instead of needing to already know its ticker symbol.
+STOCK_DATABASE = [
+    {'name': 'Reliance Industries', 'ticker': 'RELIANCE.NS'},
+    {'name': 'Tata Consultancy Services', 'ticker': 'TCS.NS'},
+    {'name': 'HDFC Bank', 'ticker': 'HDFCBANK.NS'},
+    {'name': 'Infosys', 'ticker': 'INFY.NS'},
+    {'name': 'ICICI Bank', 'ticker': 'ICICIBANK.NS'},
+    {'name': 'State Bank of India', 'ticker': 'SBIN.NS'},
+    {'name': 'Bharti Airtel', 'ticker': 'BHARTIARTL.NS'},
+    {'name': 'Hindustan Unilever', 'ticker': 'HINDUNILVR.NS'},
+    {'name': 'ITC', 'ticker': 'ITC.NS'},
+    {'name': 'Larsen & Toubro', 'ticker': 'LT.NS'},
+    {'name': 'Kotak Mahindra Bank', 'ticker': 'KOTAKBANK.NS'},
+    {'name': 'Axis Bank', 'ticker': 'AXISBANK.NS'},
+    {'name': 'Bajaj Finance', 'ticker': 'BAJFINANCE.NS'},
+    {'name': 'Maruti Suzuki', 'ticker': 'MARUTI.NS'},
+    {'name': 'Asian Paints', 'ticker': 'ASIANPAINT.NS'},
+    {'name': 'Sun Pharmaceutical', 'ticker': 'SUNPHARMA.NS'},
+    {'name': 'Titan Company', 'ticker': 'TITAN.NS'},
+    {'name': 'Wipro', 'ticker': 'WIPRO.NS'},
+    {'name': 'Adani Enterprises', 'ticker': 'ADANIENT.NS'},
+    {'name': 'Adani Ports', 'ticker': 'ADANIPORTS.NS'},
+    {'name': 'Tata Motors', 'ticker': 'TATAMOTORS.NS'},
+    {'name': 'Tata Steel', 'ticker': 'TATASTEEL.NS'},
+    {'name': 'Mahindra & Mahindra', 'ticker': 'M&M.NS'},
+    {'name': 'JSW Steel', 'ticker': 'JSWSTEEL.NS'},
+    {'name': 'NTPC', 'ticker': 'NTPC.NS'},
+    {'name': 'Power Grid Corporation', 'ticker': 'POWERGRID.NS'},
+    {'name': 'Coal India', 'ticker': 'COALINDIA.NS'},
+    {'name': 'Oil and Natural Gas Corporation', 'ticker': 'ONGC.NS'},
+    {'name': 'Hindalco Industries', 'ticker': 'HINDALCO.NS'},
+    {'name': 'UltraTech Cement', 'ticker': 'ULTRACEMCO.NS'},
+    {'name': 'Nestle India', 'ticker': 'NESTLEIND.NS'},
+    {'name': 'HCL Technologies', 'ticker': 'HCLTECH.NS'},
+    {'name': 'Tech Mahindra', 'ticker': 'TECHM.NS'},
+    {'name': 'Dr Reddys Laboratories', 'ticker': 'DRREDDY.NS'},
+    {'name': 'Cipla', 'ticker': 'CIPLA.NS'},
+    {'name': 'Divis Laboratories', 'ticker': 'DIVISLAB.NS'},
+    {'name': 'Britannia Industries', 'ticker': 'BRITANNIA.NS'},
+    {'name': 'Grasim Industries', 'ticker': 'GRASIM.NS'},
+    {'name': 'IndusInd Bank', 'ticker': 'INDUSINDBK.NS'},
+    {'name': 'Bajaj Auto', 'ticker': 'BAJAJ-AUTO.NS'},
+    {'name': 'Eicher Motors', 'ticker': 'EICHERMOT.NS'},
+    {'name': 'SBI Life Insurance', 'ticker': 'SBILIFE.NS'},
+    {'name': 'HDFC Life Insurance', 'ticker': 'HDFCLIFE.NS'},
+    {'name': 'Bajaj Finserv', 'ticker': 'BAJAJFINSV.NS'},
+    {'name': 'Shree Cement', 'ticker': 'SHREECEM.NS'},
+    {'name': 'Apollo Hospitals', 'ticker': 'APOLLOHOSP.NS'},
+    {'name': 'Vedanta', 'ticker': 'VEDL.NS'},
+    {'name': 'Zomato', 'ticker': 'ZOMATO.NS'},
+    {'name': 'Paytm (One97 Communications)', 'ticker': 'PAYTM.NS'},
+    {'name': 'Nykaa (FSN E-Commerce)', 'ticker': 'NYKAA.NS'},
+    {'name': 'PolicyBazaar (PB Fintech)', 'ticker': 'POLICYBZR.NS'},
+    {'name': 'Suzlon Energy', 'ticker': 'SUZLON.NS'},
+    {'name': 'Yes Bank', 'ticker': 'YESBANK.NS'},
+    {'name': 'IRCTC', 'ticker': 'IRCTC.NS'},
+    {'name': 'IDFC First Bank', 'ticker': 'IDFCFIRSTB.NS'},
+    {'name': 'Punjab National Bank', 'ticker': 'PNB.NS'},
+    {'name': 'Bank of Baroda', 'ticker': 'BANKBARODA.NS'},
+    {'name': 'DLF', 'ticker': 'DLF.NS'},
+    {'name': 'Godrej Properties', 'ticker': 'GODREJPROP.NS'},
+    {'name': 'Trent', 'ticker': 'TRENT.NS'},
+    {'name': 'Zydus Lifesciences', 'ticker': 'ZYDUSLIFE.NS'},
+    {'name': 'Lupin', 'ticker': 'LUPIN.NS'},
+    {'name': 'Ashok Leyland', 'ticker': 'ASHOKLEY.NS'},
+    {'name': 'Bharat Electronics', 'ticker': 'BEL.NS'},
+    {'name': 'Hindustan Aeronautics', 'ticker': 'HAL.NS'},
+    {'name': 'Indian Railway Finance Corporation', 'ticker': 'IRFC.NS'},
+    {'name': 'Railtel Corporation', 'ticker': 'RAILTEL.NS'},
+    {'name': 'Central Depository Services', 'ticker': 'CDSL.NS'},
+    {'name': 'Multi Commodity Exchange', 'ticker': 'MCX.NS'},
+    {'name': 'Info Edge (Naukri)', 'ticker': 'NAUKRI.NS'},
+    {'name': 'Persistent Systems', 'ticker': 'PERSISTENT.NS'},
+    {'name': 'Mphasis', 'ticker': 'MPHASIS.NS'},
+    {'name': 'Havells India', 'ticker': 'HAVELLS.NS'},
+    {'name': 'Voltas', 'ticker': 'VOLTAS.NS'},
+    {'name': 'Page Industries', 'ticker': 'PAGEIND.NS'},
+    {'name': 'Dixon Technologies', 'ticker': 'DIXON.NS'},
+    {'name': 'Polycab India', 'ticker': 'POLYCAB.NS'},
+]
+
+
+@app.route('/search_tickers')
+def search_tickers():
+    """
+    Powers the autocomplete dropdown. Takes a partial company name via
+    ?q=, returns up to 8 matching {name, ticker} entries as JSON. A
+    simple substring match, case-insensitive - no need for anything
+    fancier at this list size.
+    """
+    query = request.args.get('q', '').strip().lower()
+    if not query:
+        return {'results': []}
+
+    matches = [
+        stock for stock in STOCK_DATABASE
+        if query in stock['name'].lower() or query in stock['ticker'].lower()
+    ]
+    return {'results': matches[:8]}
 
 
 @app.route('/')

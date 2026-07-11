@@ -9,25 +9,121 @@
   <div class="wrap">
     <div class="eyebrow">Live Risk &amp; Optimization</div>
     <h1>Portfolio Risk Terminal</h1>
-    <p class="sub">Enter your holdings. We'll pull live prices and, over the next few builds, layer in volatility, Value-at-Risk, a correlation heatmap, and an efficient frontier.</p>
+    <p class="sub">Search for a company by name and add it to your portfolio - no need to know its ticker symbol.</p>
 
     <div class="panel">
       {% if error %}
         <div class="error">{{ error }}</div>
       {% endif %}
 
-      <form action="/analyze" method="POST">
-        <label for="tickers">Tickers (comma-separated)</label>
-        <input type="text" id="tickers" name="tickers" placeholder="RELIANCE.NS, TCS.NS, HDFCBANK.NS" required>
-        <p class="hint">Use Yahoo Finance ticker format - Indian stocks need a .NS suffix, e.g. RELIANCE.NS</p>
+      <label for="stockSearch">Search for a company</label>
+      <input type="text" id="stockSearch" placeholder="Start typing, e.g. Reliance, Tata, HDFC..." autocomplete="off">
+      <div id="searchResults" class="search-dropdown"></div>
 
-        <label for="weights">Weights in % (must sum to 100)</label>
-        <input type="text" id="weights" name="weights" placeholder="40, 30, 30" required>
-        <p class="hint">Same order as your tickers above</p>
+      <div id="selectedStocks" class="selected-stocks"></div>
+      <p id="weightSum" class="hint">Total weight: 0% (must equal 100% before you can run analysis)</p>
 
-        <button type="submit">Run analysis</button>
+      <form id="portfolioForm" action="/analyze" method="POST">
+        <input type="hidden" name="tickers" id="tickersInput">
+        <input type="hidden" name="weights" id="weightsInput">
+        <button type="submit" id="submitButton" disabled>Run analysis</button>
       </form>
     </div>
   </div>
+
+  <script>
+    // Holds the selected stocks as {name, ticker, weight} objects -
+    // this is the single source of truth the UI renders from
+    let selected = [];
+
+    const searchInput = document.getElementById('stockSearch');
+    const resultsBox = document.getElementById('searchResults');
+    const selectedBox = document.getElementById('selectedStocks');
+    const weightSumText = document.getElementById('weightSum');
+    const submitButton = document.getElementById('submitButton');
+
+    // As the person types, ask the Flask backend for matches - debounced
+    // slightly so we're not firing a request on every single keystroke
+    let debounceTimer;
+    searchInput.addEventListener('input', () => {
+      clearTimeout(debounceTimer);
+      const query = searchInput.value.trim();
+      if (query.length < 2) {
+        resultsBox.innerHTML = '';
+        return;
+      }
+      debounceTimer = setTimeout(() => {
+        fetch('/search_tickers?q=' + encodeURIComponent(query))
+          .then(res => res.json())
+          .then(data => renderResults(data.results));
+      }, 200);
+    });
+
+    function renderResults(results) {
+      if (results.length === 0) {
+        resultsBox.innerHTML = '<div class="dropdown-empty">No matches - try a different name</div>';
+        return;
+      }
+      resultsBox.innerHTML = results.map(stock => `
+        <div class="dropdown-item" onclick='addStock(${JSON.stringify(stock)})'>
+          <span>${stock.name}</span>
+          <span class="dropdown-ticker">${stock.ticker}</span>
+        </div>
+      `).join('');
+    }
+
+    function addStock(stock) {
+      // Don't add the same stock twice
+      if (selected.some(s => s.ticker === stock.ticker)) return;
+      selected.push({ name: stock.name, ticker: stock.ticker, weight: 0 });
+      searchInput.value = '';
+      resultsBox.innerHTML = '';
+      renderSelected();
+    }
+
+    function removeStock(ticker) {
+      selected = selected.filter(s => s.ticker !== ticker);
+      renderSelected();
+    }
+
+    function updateWeight(ticker, value) {
+      const stock = selected.find(s => s.ticker === ticker);
+      if (stock) stock.weight = parseFloat(value) || 0;
+      updateWeightSum();
+    }
+
+    function renderSelected() {
+      selectedBox.innerHTML = selected.map(s => `
+        <div class="stock-chip">
+          <div class="chip-info">
+            <span class="chip-name">${s.name}</span>
+            <span class="chip-ticker">${s.ticker}</span>
+          </div>
+          <input type="number" class="chip-weight" placeholder="%" min="0" max="100"
+                 value="${s.weight || ''}"
+                 oninput="updateWeight('${s.ticker}', this.value)">
+          <button type="button" class="chip-remove" onclick="removeStock('${s.ticker}')">&times;</button>
+        </div>
+      `).join('');
+      updateWeightSum();
+    }
+
+    function updateWeightSum() {
+      const total = selected.reduce((sum, s) => sum + (s.weight || 0), 0);
+      weightSumText.textContent = `Total weight: ${total}% (must equal 100% before you can run analysis)`;
+
+      const isValid = selected.length > 0 && Math.abs(total - 100) < 0.01;
+      submitButton.disabled = !isValid;
+      weightSumText.style.color = isValid ? 'var(--green)' : 'var(--text-dim)';
+    }
+
+    // Right before the form actually submits, pack the selected stocks
+    // into the same comma-separated format app.py already expects -
+    // this means the backend needed ZERO changes to its analyze() logic
+    document.getElementById('portfolioForm').addEventListener('submit', () => {
+      document.getElementById('tickersInput').value = selected.map(s => s.ticker).join(',');
+      document.getElementById('weightsInput').value = selected.map(s => s.weight).join(',');
+    });
+  </script>
 </body>
 </html>
