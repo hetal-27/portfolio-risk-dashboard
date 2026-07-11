@@ -67,23 +67,6 @@ def search_tickers():
         return {'results': matches}
 
 
-@app.route('/search_tickers')
-def search_tickers():
-    """
-    Powers the autocomplete dropdown. Takes a partial company name via
-    ?q=, returns up to 8 matching {name, ticker} entries as JSON. A
-    simple substring match, case-insensitive - no need for anything
-    fancier at this list size.
-    """
-    query = request.args.get('q', '').strip().lower()
-    if not query:
-        return {'results': []}
-
-    matches = [
-        stock for stock in STOCK_DATABASE
-        if query in stock['name'].lower() or query in stock['ticker'].lower()
-    ]
-    return {'results': matches[:8]}
 
 
 @app.route('/')
