@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Portfolio Risk Terminal</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="wrap">
+    <div class="eyebrow">Live Risk &amp; Optimization</div>
+    <h1>Portfolio Risk Terminal</h1>
+    <p class="sub">Enter your holdings. We'll pull live prices and, over the next few builds, layer in volatility, Value-at-Risk, a correlation heatmap, and an efficient frontier.</p>
+
+    <div class="panel">
+      {% if error %}
+        <div class="error">{{ error }}</div>
+      {% endif %}
+
+      <form action="/analyze" method="POST">
+        <label for="tickers">Tickers (comma-separated)</label>
+        <input type="text" id="tickers" name="tickers" placeholder="RELIANCE.NS, TCS.NS, HDFCBANK.NS" required>
+        <p class="hint">Use Yahoo Finance ticker format - Indian stocks need a .NS suffix, e.g. RELIANCE.NS</p>
+
+        <label for="weights">Weights in % (must sum to 100)</label>
+        <input type="text" id="weights" name="weights" placeholder="40, 30, 30" required>
+        <p class="hint">Same order as your tickers above</p>
+
+        <button type="submit">Run analysis</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
