@@ -65,11 +65,11 @@
         return;
       }
       resultsBox.innerHTML = results.map(stock => `
-        <div class="dropdown-item" onclick='addStock(${JSON.stringify(stock)})'>
-          <span>${stock.name}</span>
-          <span class="dropdown-ticker">${stock.ticker}</span>
-        </div>
-      `).join('');
+  <div class="dropdown-item" onclick='addStock(${JSON.stringify(stock)})'>
+    <span>${stock.name}</span>
+    <span class="dropdown-ticker">${stock.ticker} &middot; ${stock.exchange}</span>
+  </div>
+`).join('');
     }
 
     function addStock(stock) {
