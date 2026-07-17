@@ -2,7 +2,7 @@
 
 A live, interactive dashboard that pulls real-time stock prices, computes institutional-grade risk metrics, and runs Monte Carlo simulation to find the mathematically optimal portfolio weighting — built with Flask, yfinance, and NumPy.
 
-**Live demo:** [add your Render URL here]
+**Live demo:** https://portfolio-risk-dashboard-ftsh.onrender.com/
 
 ## What it does
 
